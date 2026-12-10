@@ -55,7 +55,7 @@
     const hasP = !!(M.p && clips[0].pdir), pstep = M.pstep || 1;
     const CALM = small ? 0.6 : 1;                            // phones get a gentler camera: less drift, a softer push through each cut
     const DRIFT = reduce ? 0 : (M.drift != null ? M.drift : 0.05) * CALM;
-    const EASE = reduce ? 0 : 0.35;                          // a little easing on the footage inside each chapter
+    const EASE = reduce ? 0 : (M.ease != null ? M.ease : 0.35);   // easing on the footage inside each chapter (manifest ease: 0 plays it straight)
     const PRE = 0.02, POST = 0.04;                           // scroll held on the very first and very last frame
     const BG = '#03040a';
 
@@ -430,7 +430,7 @@
       if (barEl) barEl.style.transform = 'scaleY(' + P.toFixed(4) + ')';
       if (cueEl) cueEl.style.opacity = (1 - sstep(0.0, 0.2, q)).toFixed(3);
       if (ctaEl) ctaEl.classList.toggle('on', q > 0.55);
-      const idx = clamp(Math.floor(q + 0.14), 0, K - 1);
+      const idx = clamp(Math.floor(q + (M.ease === 0 ? 0.01 : 0.14)), 0, K - 1);   // a film played straight names each chapter when it actually starts
       if (idx !== lastIdx) { lastIdx = idx; if (cNum) cNum.textContent = String(idx + 1).padStart(2, '0'); if (cName && NAMES[idx]) cName.textContent = NAMES[idx]; }
       if (flareEl) flareEl.style.opacity = '0';                // the bloom on the canvas replaces the old flare line
     }
