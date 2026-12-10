@@ -399,7 +399,7 @@
     const ticksEl = $('#ticks'), tickFill = [];
     if (ticksEl) for (let k = 0; k < K; k++) { const t = document.createElement('i'), f = document.createElement('b'); t.appendChild(f); ticksEl.appendChild(t); tickFill.push({ el: f, v: -1 }); }
     const barEl = $('#filmBar'), cueEl = $('#cue'), ctaEl = $('#filmCta'), cNum = $('#cNum'), cName = $('#cName'), cTot = $('.counter span');
-    const NAMES = capEls.map((el) => { const k = $('.k', el); return k ? k.textContent : ''; });
+    const NAMES = M.names || capEls.map((el) => { const k = $('.k', el); return k ? k.textContent : ''; });   // a film can name its own chapters (manifest names)
     if (cTot) cTot.textContent = '/ ' + String(K).padStart(2, '0');
     let lastIdx = -1;
     const RISE = small ? 14 : 24, LEAVE = small ? 10 : 16;     // captions only fade and rise a little; nothing scales

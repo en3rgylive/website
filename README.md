@@ -37,7 +37,8 @@ docs/                 the website (this folder is what gets published)
   css/styles.css      design tokens (top of file) and all styles
   js/reel.js          the film player: smooth frame scrubbing, holds, push-through-light cuts, captions, phone crop
   js/ui.js            header, bill estimate, enquiry form
-  clips/              the 16:9 film, one file per frame (d desktop, m phone, p preview), sun.webp (the landing sun) and manifest.json
+  clips/              the 16:9 film for laptops and desktops (8 chapters, from My_Movie_2.mp4, 1280 x 720; chapter names in manifest "names")
+                      was:, one file per frame (d desktop, m phone, p preview), sun.webp (the landing sun) and manifest.json
   clips-m/            the 9:16 film for upright phones and tablets (m frames, p previews, sun.webp the landing sun, manifest.json)
   fonts/              Instrument Serif (headings) and Manrope (everything else), served from this site
   plates/             still images for the gallery
