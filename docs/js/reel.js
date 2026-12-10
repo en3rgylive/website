@@ -29,22 +29,13 @@
   if (base.slice(-1) !== '/') base += '/';
   let VERTICAL = params.get('vertical') || filmEl.getAttribute('data-vertical') || '';   // a film made in 9:16 for upright screens (tools/pack_clips.py --vertical); ?vertical=folder/ tries one
   if (VERTICAL && VERTICAL.slice(-1) !== '/') VERTICAL += '/';
-  const upright = window.matchMedia('(max-aspect-ratio: 4/5)');   // a phone or tablet held upright, or a tall narrow window
   const getManifest = (b) => fetch(b + 'manifest.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error('no manifest'))))
     .then((m) => { if (!m || !m.clips || !m.clips.length) throw new Error('empty manifest'); return m; });
-  const startedUpright = upright.matches;
-  (VERTICAL && !params.get('clips') && startedUpright ? getManifest(VERTICAL).then((m) => { base = VERTICAL; return m; }, () => getManifest(base)) : getManifest(base))
-    .then((m) => {
-      const usedVertical = !!VERTICAL && base === VERTICAL;
-      let turnTimer = 0;
-      const onTurn = () => {                                 // the phone was turned: switch to the film made for that way up
-        clearTimeout(turnTimer);
-        turnTimer = setTimeout(() => { if (upright.matches !== startedUpright && (usedVertical || upright.matches)) location.reload(); }, 500);
-      };
-      if (VERTICAL && !params.get('clips')) { if (upright.addEventListener) upright.addEventListener('change', onTurn); else if (upright.addListener) upright.addListener(onTurn); }
-      start(m);
-    })
+  // Every screen plays the 9:16 film. On a wide screen it sits in a centred, full-height 9:16 frame (#stage in styles.css).
+  // The 16:9 film in clips/ is kept as the fallback, and ?clips=clips/ still plays it.
+  (VERTICAL && !params.get('clips') ? getManifest(VERTICAL).then((m) => { base = VERTICAL; return m; }, () => getManifest(base)) : getManifest(base))
+    .then(start)
     .catch(fail);
 
   function start(M) {

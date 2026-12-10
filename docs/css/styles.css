@@ -77,6 +77,8 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--gold-2); }
 .film { position: relative; height: 980vh; background: #03040a; }
 .film-stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #03040a; }
 #stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+/* the 9:16 film: full height, centred; on a phone narrower than 9:16 it fills the screen as before */
+#stage { left: 50%; right: auto; width: min(100%, calc(100vh * 9 / 16)); width: min(100%, calc(100svh * 9 / 16)); translate: -50% 0; }
 .film-stick::before {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg, rgba(3, 4, 10, 0.55) 0%, rgba(3, 4, 10, 0) 140px), linear-gradient(0deg, rgba(3, 4, 10, 0.78) 0%, rgba(3, 4, 10, 0) 44%), radial-gradient(120% 90% at 50% 42%, transparent 58%, rgba(3, 4, 10, 0.5) 100%), radial-gradient(55% 50% at 14% 86%, rgba(3, 4, 10, 0.5), transparent 75%);
